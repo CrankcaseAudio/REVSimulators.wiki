@@ -13,8 +13,8 @@ __EngineSimulationUpdateParams__
 ### Gear and RPM Relationship
 REV's implementation has settled on the simplest expectations of any game engine it integrates with. Of particular importance is the GEAR and RPM values during up shifts and down shifts.
 
-
-
+![](https://github.com/CrankcaseAudio/REVSimulators/blob/master/Docoumentation/Up%20Shift%20Patterns.jpg)
+![](https://github.com/CrankcaseAudio/REVSimulators/blob/master/Docoumentation/Down%20Shift%20Pattern.jpg)
 	
 ### Programmer tools
 Included in this repo are
