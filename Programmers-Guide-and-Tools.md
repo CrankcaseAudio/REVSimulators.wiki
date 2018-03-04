@@ -48,7 +48,8 @@ Thottle,RPM,Velocity,Gear
 ### Programmer tools
 Included in this repo are
 
-1. AI Physics :  A lot of times, the game has an AI car that is driving onscreen, but it drives crazy. You average out the values and feed them to REV with this component.
+#### __AI Physics Simulator__
+A lot of times, the game has an AI car that is driving onscreen, but it drives crazy. You average out the values and feed them to REV with this component.
 - Initialize with gear ratios, 
 - Update with velocity, 
 - Generate a Gear & RPM value to feed to REV.
@@ -56,7 +57,8 @@ Included in this repo are
 - Example: Average the input throttle over 10 frames. If > 0.5f, send output throttle of 1.0f into REV. Lock that throttle at 1.0f for a minimum of 1 second. Then revaluate.
 - This way the AI cars won't sound like they're tapping the throttle like maniacs.
 
-1. Physics Simulator : This is what powers the REV.Tool driving simulator as well as the Wwise driving simulator.
+#### __Physics Simulator__
+This is what powers the REV.Tool driving simulator as well as the Wwise driving simulator.
 - Initialize with Gear ratios/Car weight/torque, 
 - Update with a Throttle/Brake value 
 - generates RPM/Throttle/Gear/Velocity to feed to rev.
