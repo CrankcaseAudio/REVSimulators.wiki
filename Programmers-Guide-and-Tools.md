@@ -1,4 +1,8 @@
-Welcome to the REVSimulators wiki!
+
+This document contains
+A) Programmers Guide to using REV
+B) Documents the contents of this repo which contains Programmers Tools to help various game engines use REV optimially
+
 ## Programmers Guide
 
 ### Primary Inputs to REV Runtime
@@ -13,9 +17,34 @@ __EngineSimulationUpdateParams__
 ### Gear and RPM Relationship
 REV's implementation has settled on the simplest expectations of any game engine it integrates with. Of particular importance is the GEAR and RPM values during up shifts and down shifts.
 
+REV expects that the physics of the game engine will provide it with the new RPM value instantly when the GEAR changes, eg: form 2nd to 3rd, the RPM would likely go from 0.98 to 0.63 instantly with no lagging.
+
+REV Itself will perform a "Shift Pattern" that is far more realistic.
+
 ![](https://github.com/CrankcaseAudio/REVSimulators/blob/master/Docoumentation/Up%20Shift%20Patterns.jpg)
 ![](https://github.com/CrankcaseAudio/REVSimulators/blob/master/Docoumentation/Down%20Shift%20Pattern.jpg)
+
+Below is an example stream of values your game engine might send to REV
+```
+Thottle,RPM,Velocity,Gear
+1,0.9075058,22.68764,2
+1,0.9141787,22.85447,2
+1,0.9208513,23.02128,2
+1,0.9275238,23.1881,2
+1,0.934196,23.3549,2
+1,0.940868,23.5217,2
+1,0.9475397,23.68849,2
+1,0.9542113,23.85528,2
+1,0.9608825,24.02206,2
+1,0.9675536,24.18884,2
+1,0.6819571,24.35561,3 <<<<< Notice the abrupt drop to the new 3rd Gear RPM
+1,0.6848525,24.45902,3
+1,0.6878135,24.56477,3
+1,0.6907086,24.66817,3
+1,0.6936036,24.77156,3
+```
 	
+
 ### Programmer tools
 Included in this repo are
 A) AI Physics :  A lot of times, the game has an AI car that is driving onscreen, but it drives crazy. You average out the values and feed them to REV with this component.
