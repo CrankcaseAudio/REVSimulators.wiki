@@ -1,7 +1,8 @@
 
 This document contains
-A) Programmers Guide to using REV
-B) Documents the contents of this repo which contains Programmers Tools to help various game engines use REV optimially
+
+1. Programmers Guide to using REV
+1. Documentation for the contents of this repo which contains Programmers Tools to help various game engines use REV optimally
 
 ## Programmers Guide
 
@@ -13,6 +14,10 @@ __EngineSimulationUpdateParams__
 * Velocity: Float [0, 150] : KPH or the car. Only utilized for off the line Clutch Modeling.
 * Pitch Float [0.5, 1.9]: Default 1.0f : Repitch the engine
 * EnableShifting : Bool Default: True: enable the up/down shifting effects of the car. When driving normally, keep these enable. Scenarios where you'd disable are A) Resetting the car, eg Teleporting to an apprupt stop. B) Crashing into a wall.
+
+### Output Parameteters
+Depending on the REV environment you're using, you may have access to 
+__Visual RPM__ Float [0,1]:  This value shows a smooth visually accurate representation of what the tachometer should actually look like its doing, without any jitters or pops.
 
 ### Gear and RPM Relationship
 REV's implementation has settled on the simplest expectations of any game engine it integrates with. Of particular importance is the GEAR and RPM values during up shifts and down shifts.
